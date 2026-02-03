@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For My Mrittika 💗</title>
+
+<style>
+body{
+margin:0;font-family:'Comic Sans MS',cursive;
+background:linear-gradient(135deg,#ff7eb3,#ffd1e8);
+text-align:center;overflow:hidden;
+}
+
+audio{display:none}
+
+.screen{display:none;height:100vh;padding:20px;box-sizing:border-box;flex-direction:column;justify-content:center;align-items:center;animation:fade .6s}
+.active{display:flex}
+
+@keyframes fade{from{opacity:0;transform:scale(.9)}to{opacity:1}}
+
+h1,h2,p{color:white;text-shadow:0 2px 6px #ff4d88}
+
+button{
+background:#ff4d88;color:white;border:none;border-radius:30px;
+padding:12px 30px;font-size:18px;margin:10px;
+}
+
+.game{width:100%;height:50vh;position:relative}
+
+.heartTap{
+font-size:40px;position:absolute;cursor:pointer;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{50%{transform:translateY(-12px)}}
+
+.grid{display:grid;grid-template-columns:repeat(3,80px);gap:10px}
+.box{
+width:80px;height:80px;background:rgba(255,255,255,.3);
+border-radius:15px;display:flex;align-items:center;justify-content:center;
+font-size:35px;color:white;
+}
+
+.note{
+background:rgba(255,255,255,.25);
+padding:18px;border-radius:18px;
+max-width:420px;margin-top:10px;
+}
+
+.floatText{
+position:fixed;
+font-size:22px;
+font-weight:bold;
+color:white;
+opacity:.8;
+animation:float 10s linear infinite;
+white-space:nowrap;
+}
+
+@keyframes float{
+0%{transform:translateY(110vh)}
+100%{transform:translateY(-20vh)}
+}
+
+canvas{position:fixed;top:0;left:0;pointer-events:none}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" autoplay loop>
+<source src="music.mp3">
+</audio>
+
+<canvas id="fw"></canvas>
+
+<div id="s1" class="screen active">
+<h1>This is for my cute baby my Mrittika 💕</h1>
+<button onclick="go(2)">Start 💗</button>
+</div>
+
+<!-- GAME 1 -->
+<div id="s2" class="screen">
+<h2>Game 1: Catch 5 Moving Hearts</h2>
+<div class="game" id="g1"></div>
+<p id="c1">0 / 5</p>
+</div>
+
+<!-- GAME 2 -->
+<div id="s3" class="screen">
+<h2>Game 2: Find My Heart 💗</h2>
+<div class="grid" id="grid"></div>
+</div>
+
+<!-- GAME 3 -->
+<div id="s4" class="screen">
+<h2>Game 3: Love Meter</h2>
+<p id="love">0%</p>
+<button onclick="love()">Increase Love 💞</button>
+</div>
+
+<!-- GAME 4 -->
+<div id="s5" class="screen">
+<h2>Game 4: Tap 100 Times 😄</h2>
+<button onclick="tap()">Tap 💖</button>
+<p id="tapc">0 / 100</p>
+</div>
+
+<!-- GAME 5 -->
+<div id="s6" class="screen">
+<h2>Game 5: Memory</h2>
+<button onclick="go(7)">You remembered me 🥰</button>
+</div>
+
+<!-- FINAL -->
+<div id="s7" class="screen">
+<h1>Will you be my Valentine?</h1>
+<button onclick="yes()">YES 💖</button>
+<button id="no">No 🙈</button>
+</div>
+
+<div id="s8" class="screen">
+<h1>YAYYYY 🎉💗</h1>
+
+<div class="note">
+Mrittika…<br><br>
+
+You started as just a friend, someone I talked to casually, someone I never imagined would become this important to me. But slowly, quietly, you became my favorite person. Somewhere between our conversations, our laughs, our fights, our misunderstandings, and our late replies, my heart chose you.<br><br>
+
+Thank you for staying when things were hard. Thank you for understanding me when I couldn’t explain myself. Thank you for supporting me, motivating me, and believing in me even on days when I felt lost.<br><br>
+
+You’ve seen my flaws, my overthinking, my bad moods, and my weakest moments — yet you stayed. Your smile gives me peace. Your presence feels like home. You make my ordinary days beautiful just by existing.<br><br>
+
+I promise to keep choosing you. To respect your feelings. To protect your heart. To grow with you. To learn from my mistakes. I don’t want perfection — I just want us, always.<br><br>
+
+You are my comfort, my happiness, my safe place, my favorite person.<br><br>
+
+I love you Mrittika Chatterjee forever and ever and ever 💗
+</div>
+</div>
+
+<script>
+document.getElementById("bgm").volume=.5;
+
+function go(n){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById("s"+n).classList.add("active");
+if(n==2)g1();
+if(n==3)grid();
+}
+
+let c=0;
+function g1(){
+c=0;document.getElementById("c1").innerHTML="0 / 5";
+let g=document.getElementById("g1");g.innerHTML="";
+let int=setInterval(()=>{
+let d=document.createElement("div");
+d.className="heartTap";d.innerHTML="💖";
+d.style.left=Math.random()*80+"%";
+d.style.top=Math.random()*80+"%";
+d.onclick=()=>{d.remove();c++;document.getElementById("c1").innerHTML=c+" / 5";if(c==5){clearInterval(int);go(3)}};
+g.appendChild(d);
+setTimeout(()=>d.remove(),1500);
+},700);
+}
+
+function grid(){
+let g=document.getElementById("grid");g.innerHTML="";
+let win=Math.floor(Math.random()*9);
+for(let i=0;i<9;i++){
+let b=document.createElement("div");b.className="box";
+b.onclick=()=>{if(i==win){b.innerHTML="💗";setTimeout(()=>go(4),500)}else b.innerHTML="❌"};
+g.appendChild(b);
+}
+}
+
+let l=0;
+function love(){
+l+=Math.floor(Math.random()*20)+10;
+if(l>=100){document.getElementById("love").innerHTML="100%";setTimeout(()=>go(5),500);}
+else document.getElementById("love").innerHTML=l+"%";
+}
+
+let t=0;
+function tap(){
+t++;document.getElementById("tapc").innerHTML=t+" / 100";
+if(t>=100)setTimeout(()=>go(6),400);
+}
+
+document.getElementById("no").onmouseover=function(){
+this.style.position="absolute";
+this.style.left=Math.random()*80+"%";
+this.style.top=Math.random()*80+"%";
+};
+
+function yes(){go(8);fireworks();floatLove();}
+
+const cfw=document.getElementById("fw"),ctx=cfw.getContext("2d");
+cfw.width=innerWidth;cfw.height=innerHeight;let parts=[];
+function fireworks(){
+setInterval(()=>{
+let x=Math.random()*cfw.width,y=Math.random()*cfw.height/2;
+for(let i=0;i<40;i++)parts.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,l:60});
+},600);anim();
+}
+function anim(){
+requestAnimationFrame(anim);
+ctx.clearRect(0,0,cfw.width,cfw.height);
+parts.forEach((p,i)=>{
+p.x+=p.vx;p.y+=p.vy;p.l--;
+ctx.fillStyle="pink";
+ctx.fillRect(p.x,p.y,3,3);
+if(p.l<=0)parts.splice(i,1);
+});
+}
+
+function floatLove(){
+setInterval(()=>{
+let t=document.createElement("div");
+t.className="floatText";
+t.innerHTML="I love you Mrittika Chatterjee forever and ever and ever 💗";
+t.style.left=Math.random()*70+"%";
+document.body.appendChild(t);
+setTimeout(()=>t.remove(),10000);
+},700);
+}
+</script>
+
+</body>
+</html>
